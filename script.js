@@ -2,85 +2,95 @@ const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGz0xm2rstvnTq
 
 let articles = [];
 
-function parseCSV(text) {
+function parseCSV(csv) {
 const rows = [];
 let row = [];
-let cell = "";
-let quoted = false;
+let value = "";
+let insideQuotes = false;
 
-for (let i = 0; i < text.length; i++) {
-const c = text[i];
+for (let i = 0; i < csv.length; i++) {
+const char = csv[i];
+const next = csv[i + 1];
 
-if (c === '"' && quoted && text[i + 1] === '"') {
-cell += '"';
+if (char === '"' && insideQuotes && next === '"') {
+value += '"';
 i++;
-} else if (c === '"') {
-quoted = !quoted;
-} else if (c === "," && !quoted) {
-row.push(cell);
-cell = "";
-} else if ((c === "\n" || c === "\r") && !quoted) {
-if (c === "\r" && text[i + 1] === "\n") i++;
-row.push(cell);
-if (row.some(value => value.trim() !== "")) rows.push(row);
+} else if (char === '"') {
+insideQuotes = !insideQuotes;
+} else if (char === "," && !insideQuotes) {
+row.push(value.trim());
+value = "";
+} else if ((char === "\n" || char === "\r") && !insideQuotes) {
+if (char === "\r" && next === "\n") i++;
+row.push(value.trim());
+if (row.some(cell => cell !== "")) rows.push(row);
 row = [];
-cell = "";
+value = "";
 } else {
-cell += c;
+value += char;
 }
 }
 
-row.push(cell);
-if (row.some(value => value.trim() !== "")) rows.push(row);
+row.push(value.trim());
+if (row.some(cell => cell !== "")) rows.push(row);
 
 return rows;
 }
 
 async function loadArticles() {
 try {
-const response = await fetch(CSV_URL);
-if (!response.ok) throw new Error("読み込みに失敗しました");
+const response = await fetch(CSV_URL, { cache: "no-store" });
+
+if (!response.ok) {
+throw new Error("シートを読み込めません");
+}
 
 const csv = await response.text();
 const rows = parseCSV(csv);
 
-articles = rows.slice(1)
-.filter(row => row[0] && row[2])
-.map(row => ({
-title: row[0],
-description: row[1] || "",
-url: row[2]
-}));
+articles = rows.slice(1).map(columns => ({
+title: columns[0],
+noteUrl: columns[2],
+amazonUrl: columns[3]
+})).filter(article =>
+article.title &&
+article.noteUrl?.startsWith("https://note.com/")
+);
 
 if (articles.length === 0) {
-throw new Error("記事が登録されていません");
+throw new Error("記事がありません");
 }
 
 showRandomArticle();
+
 } catch (error) {
 console.error(error);
-document.querySelector(".book h2").textContent = "記事を読み込めませんでした";
+document.querySelector("#article-title").textContent =
+"記事を読み込めませんでした";
 }
 }
 
 function showRandomArticle() {
-const article = articles[Math.floor(Math.random() * articles.length)];
+if (articles.length === 0) return;
 
-document.querySelector(".book h2").textContent = article.title;
-document.querySelector(".book p:nth-of-type(2)").textContent = article.description;
+const article = articles[
+Math.floor(Math.random() * articles.length)
+];
 
-let link = document.querySelector("#note-link");
+document.querySelector("#article-title").textContent = article.title;
 
-if (!link) {
-link = document.createElement("a");
-link.id = "note-link";
-link.textContent = "noteで読む";
-document.querySelector(".book").appendChild(link);
+const noteLink = document.querySelector("#note-link");
+noteLink.href = article.noteUrl;
+
+const amazonLink = document.querySelector("#amazon-link");
+
+if (article.amazonUrl?.startsWith("https://")) {
+amazonLink.href = article.amazonUrl;
+amazonLink.style.display = "inline-block";
+} else {
+amazonLink.style.display = "none";
 }
-
-link.href = article.url;
-link.target = "_blank";
-link.rel = "noopener noreferrer";
 }
 
 loadArticles();
+

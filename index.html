@@ -9,14 +9,14 @@
 <body>
 <main class="book">
 <h1>あなたにおすすめ。</h1>
-<p>今日のあなたに読んでほしい記事</p>
+<p class="subtitle">今日のあなたに読んでほしい一冊</p>
 
-<h2>記事を読み込んでいます...</h2>
-<p>紹介文を読み込んでいます...</p>
+<h2 id="article-title">読み込み中...</h2>
 
-<a id="note-link" href="#" target="_blank" rel="noopener noreferrer">
-noteで読む
-</a>
+<div class="links">
+<a id="note-link" href="#" target="_blank" rel="noopener noreferrer">noteで読む</a>
+<a id="amazon-link" href="#" target="_blank" rel="noopener noreferrer">Amazonで購入</a>
+</div>
 
 <button onclick="showRandomArticle()">別の記事を読む</button>
 </main>

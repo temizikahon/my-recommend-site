@@ -5,97 +5,77 @@ box-sizing: border-box;
 }
 
 body {
-background: #ffffff;
-color: #222222;
-font-family: sans-serif;
-line-height: 1.8;
-}
-
-header {
-padding: 25px 8%;
-border-bottom: 1px solid #eeeeee;
-}
-
-header h2 {
-font-size: 20px;
-font-weight: 600;
-}
-
-main {
-max-width: 850px;
-margin: 0 auto;
-padding: 70px 25px;
-}
-
-.intro {
-margin-bottom: 65px;
-}
-
-.subtitle {
-color: #888888;
-font-size: 12px;
-letter-spacing: 3px;
-margin-bottom: 20px;
-}
-
-.intro h1 {
-font-size: clamp(30px, 6vw, 48px);
-line-height: 1.5;
-margin-bottom: 20px;
-font-weight: 500;
-}
-
-.intro p {
-color: #777777;
+font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+background: #f5f3ee;
+color: #252525;
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 24px;
 }
 
 .book {
-background: #fafafa;
-padding: 40px;
+width: 100%;
+max-width: 560px;
 text-align: center;
-border-radius: 8px;
+padding: 55px 25px;
 }
 
-.book-cover {
-width: 150px;
-height: 210px;
-background: #e8e6df;
-display: flex;
-align-items: center;
-justify-content: center;
-margin: 25px auto;
-color: #777777;
-letter-spacing: 4px;
+.book h1 {
+font-size: 27px;
+letter-spacing: 0.08em;
+margin-bottom: 15px;
+}
+
+.subtitle {
+color: #888;
+font-size: 14px;
+margin-bottom: 75px;
 }
 
 .book h2 {
-font-size: 23px;
-margin: 15px 0;
+font-size: clamp(30px, 7vw, 48px);
+line-height: 1.5;
+font-weight: 600;
+margin-bottom: 55px;
+overflow-wrap: anywhere;
 }
 
-.book p {
-color: #777777;
+.links {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 14px;
+margin-bottom: 30px;
 }
 
-button {
-margin-top: 30px;
-padding: 15px 35px;
-border: none;
-background: #222222;
-color: white;
+.links a {
+display: inline-block;
+padding: 14px 25px;
+border: 1px solid #252525;
+border-radius: 30px;
+color: #252525;
+text-decoration: none;
 font-size: 14px;
-cursor: pointer;
 transition: 0.2s;
 }
 
-button:hover {
-background: #555555;
+.links a:hover {
+background: #252525;
+color: white;
 }
 
-footer {
-text-align: center;
-padding: 35px;
-border-top: 1px solid #eeeeee;
-color: #999999;
-font-size: 12px;
+button {
+background: transparent;
+border: none;
+color: #888;
+font-size: 14px;
+padding: 12px;
+cursor: pointer;
 }
+
+button:hover {
+color: #252525;
+}
+
