@@ -54,7 +54,10 @@ noteUrl: columns[2],
 amazonUrl: columns[3]
 })).filter(article =>
 article.title &&
-article.noteUrl?.startsWith("https://note.com/")
+(
+article.noteUrl?.startsWith("https://") ||
+article.amazonUrl?.startsWith("https://")
+)
 );
 
 if (articles.length === 0) {
@@ -80,7 +83,14 @@ Math.floor(Math.random() * articles.length)
 document.querySelector("#article-title").textContent = article.title;
 
 const noteLink = document.querySelector("#note-link");
+
+if (article.noteUrl?.startsWith("https://")) {
 noteLink.href = article.noteUrl;
+noteLink.style.display = "inline-block";
+} else {
+noteLink.removeAttribute("href");
+noteLink.style.display = "none";
+}
 
 const amazonLink = document.querySelector("#amazon-link");
 
@@ -88,6 +98,7 @@ if (article.amazonUrl?.startsWith("https://")) {
 amazonLink.href = article.amazonUrl;
 amazonLink.style.display = "inline-block";
 } else {
+amazonLink.removeAttribute("href");
 amazonLink.style.display = "none";
 }
 }
